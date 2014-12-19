@@ -6,7 +6,7 @@ Let's look at the standard flow of control for a typical application:
 
 Whether you realize it or not, these 3 steps form a dependency chain. Typically for the first part, we need to rely on some pre-existing system to provide an entry point for us to receive and begin processing the message. This can come from WPF, WCF, MVC, WebAPI, WebForms, OWIN, Silverlight, etc. Regardless, we begin by writing a code artifact in that context (an ASPX page, Controller, WCF Service, etc). Say we started with an empty MVC project. The code artifact we need to begin with is an MVC Controller with an action method. This provides us with #1 above.
 
-Next we need to provide code which will handle our special business use case. Most Microsoft tutorials you will read out there will tell you to put this code directly in the MVC controller action methods. Whether you do or you don't, _the control will still flow from the entry point of the MVC action method into your business use case code_. Either way, this forms a dependency. Your controller class now depends on your business code in order to function properly. If you factor out the business use case code into a different class under a different namespace, you need to reference that namespace in your MVC controller class. If you refactor that class out into a separate assembly, your MVC project needs an assembly reference or it will not compile.
+Next we need to provide code which will handle our special business use case. Most Microsoft tutorials you will read out there will tell you to put this code directly in the MVC controller action methods. Whether you do or you don't, _the control will still flow from the entry point of the MVC action method into your business use case code_. Either way, this forms a dependency. Your controller class now depends on your business code in order to function properly. If you factor out the business use case code into a different class under a different namespace, you need to reference that namespace in your MVC controller class. If you refactor that class out into a separate assembly, your MVC project needs an assembly reference (dependency) or it will not compile.
 
 However, this is par for the course: we all know this. Unfortunate things begin to happen when we need to do the 3rd thing, which is to read from or write to some external resource. More often than not, business use cases involve storing data somewhere like a database, or sending email to some people, or passing the data to some other API. When you do that, the control will flow from your business code to some other utility tool like ADO.NET, Entity Framework, NHibernate, System.IO, System.Net, Azure Storage, Redis Cache, Mogno, Couch, Raven, FlavorOfTheMonthDB, etc... I hope you are starting to see the point here.
 
@@ -14,6 +14,19 @@ When control flows from #2 to #3 above, your business code takes dependencies on
 
 #Flipping the Script
 
-Say we started with a web project and split the code among 2 additional assemblies. We let MVC just handle the HTTP-related code necessary to process incoming messages and return models to razor views or produce JSON results. We then create a second assembly project and move all of the business related code into it, and give the MVC project a reference to it. Finally, we create a third assembly and create some classes in it to perform tool-related tasks that have to deal with lower level details of pulling and pushing the data outputs of our business code. We then give both of the other projects -- the MVC and the business assembly -- a dependency on this third assembly project. What we have looks like this:
+Say we started with a web project and split the code among 2 additional assemblies. We let MVC just handle the HTTP-related code necessary to process incoming messages and return models to razor views or produce JSON results. We then create a second assembly project and move all of the business related code into it, and give the MVC project a dependency on it. Finally, we create a third assembly and create some classes in it to perform tool-related tasks that have to deal with lower level details of pulling and pushing data. We then give both of the other projects -- the MVC and the business assembly -- a dependency on this third assembly project. What we have looks like this:
 
 User application --- depends on --> Business assembly --- depends on ---> Tool assembly
+
+The very core of your project is now composed of low-level services. No matter what you do, your business code will always depend on some kind of externalized tooling _at compile time_. This means none of the code in your tooling assembly can reference any types in your business assembly. So if you wanted to use something like Entity Framework to store data in a database, you could not have code like the following in your Tool assembly:
+
+    using (var dbContext = new BusinessDbContext())
+    {
+        return dbContext.Set<BusinessEntity>().Skip(0).Take(10).ToList();
+    }
+
+Why not? Because the type `BusinessEntity` needs to exist in your business assembly! Your tooling assembly has no idea that type exists. Remember, the business code knows about types in the tooling assembly, but the tooling assembly does not know about types in the business assembly. Two assemblies cannot depend on each other... which one would the compiler build first?
+
+Now, let's look at the dependency chain in the Tripod architecture:
+
+User application --- depends on --> Tool assembly --- depends on ---> Business assembly
