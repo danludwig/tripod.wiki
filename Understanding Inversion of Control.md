@@ -12,7 +12,7 @@ However, this is par for the course: we all know this. Unfortunate things begin 
 
 When control flows from #2 to #3 above, your business code takes dependencies on one or more external resource assemblies -- whatever they may be. Such dependencies couple your business code with that external resource tool. In order to substitute a different tool, you need to resolve all of the dependencies that your business code has on it, and migrate them to support the new tool. Here is the most important takeaway from all of this: **the code dependencies point in the same direction as the control flow of the application**. Control flows from the code with the most dependencies (#1) to the code which has a medium amount of dependencies (#2) to the code with no dependencies (#3).
 
-##Flipping the Script
+##Flipping the Scripts
 
 Say we started with a web project and split the code among 2 additional assemblies. We let MVC just handle the HTTP-related code necessary to process incoming messages and return models to razor views or produce JSON results. We then create a second assembly project and move all of the business related code into it, and give the MVC project a dependency on it. Finally, we create a third assembly and create some classes in it to perform tool-related tasks that have to deal with lower level details of pulling and pushing data. We then give both of the other projects -- the MVC and the business assembly -- a dependency on this third assembly project. What we have looks like this:
 
@@ -30,3 +30,7 @@ Why not? Because the type `BusinessEntity` needs to exist in your business assem
 Now, let's look at the dependency chain in the Tripod architecture:
 
 User application --- depends on --> Tool assembly --- depends on ---> Business assembly
+
+What we have done here is put the business code at the very core of the project -- it depends on none of our other custom application code (though it will obviously depend on things like System.dll, and possibly other purely computational, non-resource related assemblies). Furthermore, we have not changed the control flow of the application code. Control will still flow from the web project, to the business assembly, to the tool assembly. This is the Dependency Inversion Principle, which is the "D" in the five S.O.L.I.D. software design principles.
+
+How can we make control flow in the opposite direction of the dependency chain? By using an Inversion of Control (IoC) container tool. Tripod uses SimpleInjector for this, but there are similar tools like Ninject, Castle Windsor, StructureMap, Unity, and others which basically do the same thing. These are not magic tools, though they are so cool that they often seem like it. In reality, they don't make control flow in the opposite direction of the dependency chain. What they really do is substitute dependencies at runtime through an object-oriented programming artifact that too many of us ignore way too often: The **interface**.
