@@ -1,6 +1,6 @@
 When I first published the Tripod project in late 2013, it only offered up the readme.md file that can be seen from the github project homepage. Since then, while it hasn't seen a ton of popularity, the few who have used it have given very positive feedback. A year later, to try and increase the potential for this project to do more good, I've decided to start this wiki as a rough guide to what Tripod is, and how it works.
 
-#Why the name "Tripod"?
+##Why the name "Tripod"?
 
 How many legs do you need to stand up a table or chair, so that gravity does not pull it down to the ground? It's not a trick question, the answer is _at least three_, but you can have more. I call this solution "Tripod" because it takes at least three separate projects to form its base structure. You can have more, but you need at least three.
 
