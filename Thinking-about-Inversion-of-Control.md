@@ -12,7 +12,7 @@ However, this is par for the course: we all know this. Unfortunate things begin 
 
 When control flows from #2 to #3 above, your business code takes dependencies on one or more external resource assemblies -- whatever they may be. Such dependencies couple your business code with that external resource tool. In order to substitute a different tool, you need to resolve all of the dependencies that your business code has on it, and migrate them to support the new tool. Here is the most important takeaway from all of this: **the code dependencies point in the same direction as the control flow of the application**. Control flows from the code with the most dependencies (#1) to the code which has a medium amount of dependencies (#2) to the code with no dependencies (#3).
 
-#Flipping the Script
+##Flipping the Script
 
 Say we started with a web project and split the code among 2 additional assemblies. We let MVC just handle the HTTP-related code necessary to process incoming messages and return models to razor views or produce JSON results. We then create a second assembly project and move all of the business related code into it, and give the MVC project a dependency on it. Finally, we create a third assembly and create some classes in it to perform tool-related tasks that have to deal with lower level details of pulling and pushing data. We then give both of the other projects -- the MVC and the business assembly -- a dependency on this third assembly project. What we have looks like this:
 
