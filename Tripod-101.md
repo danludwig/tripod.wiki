@@ -66,4 +66,6 @@ Let's look at a rather offensive example of how a pimp might use Tripod to run h
         }
     }
 
-Notice how it is clear exactly where to draw the line between the MVC controller code and the business code. There is no fancy IPayPimpService or IHoTeamSerice, or any special repositories. You just have commands, and queries.
+Notice how it is clear exactly where to draw the line between the MVC controller code and the business code. There is no fancy IPayPimpService or IHoTeamSerice, or any special repositories. Your GET requests will process some kind of query, and your POST / PUT / DELETE requests will likely process some kind of command.
+
+One final note about this: You may or may not have noticed that I am using business command and query data objects as MVC Models. This is an idea that I got from a developer I talked to one time. You don't have to do it this way: You can have your InputModel and ViewModel classes be specific to the MVC layer, and convert them to commands and queries before passing to the processing methods. You would just need some extra code to pass the MVC model data into a new command or query data object. I like doing it this way because its simpler, and so far, I haven't seen very many good arguments against it.
