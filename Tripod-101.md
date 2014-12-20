@@ -2,5 +2,6 @@ Once you know how Tripod got it's name and how I understand the ideas of depende
 
 1. The application project <br />
    This layer is for the purposes of passing messages back and forth with the user
+   <br />
 2. The services project
 3. The domain project
