@@ -50,7 +50,7 @@ Let's look at a rather offensive example of how a pimp might use Tripod to run h
         }
 
         [HttpPost]
-        public async Task<ActionResult> GiveMeMyMoney(PayMyPimpCommand command)
+        public async Task<ActionResult> GiveMeMyMoney(PayMe command)
         {
             if (command == null) return View("SlapHard");
             await _commands.Process(command);
@@ -65,3 +65,5 @@ Let's look at a rather offensive example of how a pimp might use Tripod to run h
             return View(trick);
         }
     }
+
+Notice how it is clear exactly where to draw the line between the MVC controller code and the business code. There is no fancy IPayPimpService or IHoTeamSerice, or any special repositories. You just have commands, and queries.
