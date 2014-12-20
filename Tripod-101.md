@@ -5,7 +5,8 @@ Once you know how Tripod got it's name and how I understand the ideas of depende
    <br />
    <br />
 2. **The Services project**<br />
-   The purpose of this project is to house the inversion of control container, implementations of interfaces which are defined in the domain, and boilerplate code for wiring them up. This wiring is more formally known as root composition, but you may also hear it referred to as "bootstrapping" code. 
+   The purpose of this project is to house the inversion of control container, implementations of interfaces which are defined in the domain, and boilerplate code for wiring them up. This wiring is more formally known as Root Composition, but you may also hear it referred to as "bootstrapping" code. I often refer to code that exists here as "boring" code. It simply provides infrastructure and low-level services.
    <br />
    <br />
-3. The domain project
+3. **The Domain project**<br />
+   The purpose of this project is the home of Tripod's interfaces (API) along with all business-related code. This encompasses storage entities, representational views, input validation, commands, queries, events -- anything and everything that crunches business knowledge into code. I often refer to this as "interesting" code. This is the very core of your solution, and contains everything that makes your application provide value to the business.
