@@ -42,7 +42,8 @@ Let's look at a rather offensive example of how a pimp might use Tripod to run h
         private readonly IProcessQueries _queries;
         private readonly IProcessCommands _commands;
 
-        public ThisHustlerController(IProcessQueries, queries, IProcessCommands commands)
+        public ThisHustlerController(IProcessQueries, queries,
+            IProcessCommands commands)
         {
             _queries = queries;
             _commands = commands;
