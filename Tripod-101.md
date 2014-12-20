@@ -53,7 +53,7 @@ Let's look at a rather offensive example of how a pimp might use Tripod to run h
         public async Task<ActionResult> GiveMeMyMoney(PayMyPimpCommand command)
         {
             if (command == null) return View("SlapHard");
-            _commands.Process(command);
+            await _commands.Process(command);
             return View("SlapMedium");
         }
 
@@ -61,7 +61,7 @@ Let's look at a rather offensive example of how a pimp might use Tripod to run h
         public async Task<ActionResult> GetHo(TrickRequest query)
         {
             if (query == null) return View("Hustle");
-            var trick = _queries.Execute(query);
+            var trick = await _queries.Execute(query);
             return View(trick);
         }
     }
