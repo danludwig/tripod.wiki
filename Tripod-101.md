@@ -20,3 +20,7 @@ I would be fronting if I claimed to have invented everything in Tripod. In reali
 [Meanwhile... on the command side of my architecture](https://www.cuttingedge.it/blogs/steven/pivot/entry.php?id=91)
 <br />
 [Meanwhile... on the query side of my architecture](https://www.cuttingedge.it/blogs/steven/pivot/entry.php?id=92)
+
+Now I am by no means an expert on command query segregation. Really, all I know is what I use in Tripod. There may very well be other more elaborate code expressions of CQRS that would take issue with Tripod claiming it has anything to do with the term. Regardless, the way Tripod uses CQRS is quite simple and extremely powerful. I think it even has a primal quality to it because, when you boil it down, its just a different way to write an encapsulated method.
+
+Have you ever thought about what the difference is between a method that is void and a method that returns a value?
