@@ -29,6 +29,38 @@ Alternatively, you have the inverse: methods that return values, and make no sta
 
 There is also a third type of method, one that both performs a side-effect and returns a value. Classic examples of these the static TryParse methods (int.TryParse, Guid.TryParse, bool.TryParse, etc.) Another example you may encounter often is when you need to get the automatically-generated ID value back from a database after an INSERT (side-effect) operation. Though you should try a little to avoid methods that both have side-effects and return values, don't try too hard. Sometimes it's the best way. However when you do need them, you should implement them as Commands, _not Queries_. (Note that trace logging is not considered a business-related side-effect, so feel free to log in Queries.)
 
-##How this will solve all of your project layering concerns
+##How this will solve all of your project layering problems
 
-It's in those two "Meanwhile..." articles I put near the beginning of this page. I didn't get it the first time I read it, or the second time. But then, as I started to get it, I began to remember the sentence "...everything in the system is either a query or a command and if we want, we can model every single operation in this way."
+It's in those two "Meanwhile..." articles I put near the beginning of this page. I didn't get it the first time I read it, or the second time. But then, as I started to get it, I began to remember the sentence "...everything in the system is either a query or a command and if we want, we can model every single operation in this way." Why is this true? Because the alternative way to do it, without CQRS, is to just write methods. In reality, commands and queries really are methods, just a little more structured. The biggest thing they bring to the table is that they can take dependencies in interfaces which the IoC container can deliver at runtime.
+
+In actuality, each command and each query has 2 parts: the data class and the handler class. You can think of the data class as an encapsulation of method arguments. So if you were going to write a method with 3 arguments, you would instead write a command or query data class with 3 properties. The handler class will accept an instance of the data class as its single argument and provides the body of code that will use the argument data to deliver business value. Although object-oriented languages give us the ability to combine state and behavior, we can gain certain advantages by separating data from behavior.
+
+Let's look at a rather offensive example of how a pimp might use Tripod to run his business:
+
+    public class ThisHustlerController : Controller
+    {
+        private readonly IProcessQueries _queries;
+        private readonly IProcessCommands _commands;
+
+        public ThisHustlerController(IProcessQueries, queries, IProcessCommands commands)
+        {
+            _queries = queries;
+            _commands = commands;
+        }
+
+        [HttpPost]
+        public async Task<ActionResult> GiveMeMyMoney(PayMyPimpCommand command)
+        {
+            if (command == null) return View("SlapHard");
+            _commands.Process(command);
+            return View("SlapMedium");
+        }
+
+        [HttpGet]
+        public async Task<ActionResult> GetHo(TrickRequest query)
+        {
+            if (query == null) return View("Hustle");
+            var trick = _queries.Execute(query);
+            return View(trick);
+        }
+    }
