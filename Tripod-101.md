@@ -15,7 +15,7 @@ Whenever you write a code artifact in a Tripod solution, it should be obvious wh
 
 ##Command Query Responsibility Segregation (CQRS)
 
-I would be fronting if I claimed to have invented everything in Tripod. In reality, it's just a couple of small original ideas sprinkled over a rehash of things I've learned from others. Two articles in particular have changed the way I think about project architecture ever since reading them (just as the articles claimed they would). They were written by the top geek Steven Van Deursen, the guru behind SimpleInjector. You may need to read them a couple of times, but they present rather brilliant ideas. When I first tried them out, it was like swallowing the red pill.
+I would be fronting if I claimed to have invented everything in Tripod. In reality, it's just a couple of small original ideas sprinkled over a rehash of things I've learned from others. Two articles in particular have changed the way I think about project architecture ever since reading them (just as the articles claimed they would). They were written by the top geek Steven Van Deursen, the guru behind SimpleInjector. You may need to read them a couple of times, but they present rather brilliant ideas. When I first applied these ideas, it was like swallowing the red pill.
 
 [Meanwhile... on the command side of my architecture](https://www.cuttingedge.it/blogs/steven/pivot/entry.php?id=91)
 <br />
@@ -23,4 +23,10 @@ I would be fronting if I claimed to have invented everything in Tripod. In reali
 
 Now I am by no means an expert on command query segregation. Really, all I know is what I use in Tripod. There may very well be other more elaborate code expressions of CQRS that would take issue with Tripod claiming it has anything to do with the term. Regardless, the way Tripod uses CQRS is quite simple and extremely powerful. I think it even has a primal quality to it because, when you boil it down, its just a different way to write an encapsulated method.
 
-Have you ever thought about what the difference is between a method that is void and a method that returns a value?
+Have you ever thought about what the difference is between a void method and a method that returns a value? When a method is void, it should have some kind of side-effect. It should change something in the overall state of the application. After all, if it doesn't return a value, what is its purpose? In Tripod's CQRS system, any business code that performs state changes or other side-effect operations (like writing to a database, or sending an email) should be implemented as a Command.
+
+Alternatively, you have the inverse: methods that return values, and make no state changes / perform no side-effects. Examples of this are methods that generate data, retrieve data from an external location, transform data from one conceptual model into another. Invoking them does not change the business state of the system, but are necessary purely for reasons of encapsulation. In Tripod's CQRS system, any business code artifact whose primary job is to return data should be implemented as a Query.
+
+There is also a third type of method, one that both performs a side-effect and returns a value. Classic examples of these the static TryParse methods (int.TryParse, Guid.TryParse, bool.TryParse, etc.) Another example you may encounter often is when you need to get the automatically-generated ID value back from a database after an INSERT (side-effect) operation. Though you should try a little to avoid methods that both have side-effects and return values, don't try too hard. Sometimes it's the best way. However when you do need them, you should implement them as Commands, _not Queries_. 
+
+So your litmus test should be: If the operation performs some kind of business-related side-effect, choose Command. Otherwise, choose Query. (Note that trace logging is not considered a business-related side-effect, so feel free to log in Queries.)
