@@ -9,4 +9,6 @@ Once you know how Tripod got it's name and how I understand the ideas of depende
    <br />
    <br />
 3. **The Domain project**<br />
-   The purpose of this project is the home of Tripod's interfaces (API) along with all business-related code. This encompasses storage entities, representational views, input validation, commands, queries, events -- anything and everything that crunches business knowledge into code. I often refer to this as "interesting" code. This is the very core of your solution, and contains everything that makes your application provide value to the business.
+   The purpose of this project is the home of Tripod's interfaces (API) along with all business-related code. This encompasses storage entities, representational views, input validation, commands, queries, events -- anything and everything that crunches business knowledge into code. I often refer to this as "interesting" code. This is the very core of your solution, and tries to take the least number of external dependencies possible to complete its job.
+
+Whenever you write a code artifact in a Tripod solution, it should be obvious which project it belongs in. If it seems like it has responsibilities that span more than one project, go back to the drawing table. Think more critically about the roles it will play, and decompose it into application messaging, business knowledge, and low-level services. Often the solution for me is the introduction of one or more interfaces into the domain along with a new implementation in the services project.
