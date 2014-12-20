@@ -35,7 +35,7 @@ It's in those two "Meanwhile..." articles I put near the beginning of this page.
 
 In actuality, each command and each query has 2 parts: the data class and the handler class. You can think of the data class as an encapsulation of method arguments. So if you were going to write a method with 3 arguments, you would instead write a command or query data class with 3 properties. The handler class will accept an instance of the data class as its single argument and provides the body of code that will use the argument data to deliver business value. Although object-oriented languages give us the ability to combine state and behavior, we can gain certain advantages by separating data from behavior.
 
-Let's look at a rather offensive example of how a pimp might use Tripod to run his business:
+Let's look at a rather offensive example of how a pimp might use Tripod to write an MVC controller:
 
     public class ThisHustlerController : Controller
     {
@@ -57,7 +57,7 @@ Let's look at a rather offensive example of how a pimp might use Tripod to run h
             return View("SlapMedium");
         }
 
-        [HttpGet]
+        [HttpGet, Authorize(Roles = "Not a cop")]
         public async Task<ActionResult> GetHo(TrickRequest query)
         {
             if (query == null) return View("Hustle");
@@ -66,6 +66,6 @@ Let's look at a rather offensive example of how a pimp might use Tripod to run h
         }
     }
 
-Notice how it is clear exactly where to draw the line between the MVC controller code and the business code. There is no fancy IPayPimpService or IHoTeamSerice, or any special repositories. Your GET requests will process some kind of query, and your POST / PUT / DELETE requests will likely process some kind of command.
+Notice how it is clear exactly where to draw the line between the MVC controller code and the business code. There is no fancy IPayPimpService or IHoTeamRepository, or any special interface for this controller. Your GET requests will process some kind of query, and your POST / PUT / DELETE requests will process some kind of command. The MVC controller actions are thin, and only deal with passing messages to the domain in the context of HTTP. By doing this we make MVC controller more boring and easier to unit test, both of which are good things.
 
 One final note about this: You may or may not have noticed that I am using business command and query data objects as MVC Models. This is an idea that I got from a developer I talked to one time. You don't have to do it this way: You can have your InputModel and ViewModel classes be specific to the MVC layer, and convert them to commands and queries before passing to the processing methods. You would just need some extra code to pass the MVC model data into a new command or query data object. I like doing it this way because its simpler, and so far, I haven't seen very many good arguments against it.
