@@ -14,6 +14,6 @@ Eventually the project grows into a product. On this day you become fucked becau
 
 Tripod provides resistance. For each piece of code you write, you need to decide which of the three (or more) projects that piece of code belongs in. It's very easy to write tightly coupled code when you are working with a single project solution where all artifacts reside in the same assembly. Separate them into folders as much as you want, you still cannot write any `internal` methods or properties which aren't accessible from any other type in the assembly. Just as the 3 legs of a table will push against gravity to support the load it carries, Tripod will push against the temptation to write unlayered, tightly-coupled code. But how?
 
-[Next: Understanding Inversion of Control](/danludwig/tripod/wiki/Understanding-Inversion-of-Control)
+[Next: Dependency and Control Inversion](/danludwig/tripod/wiki/Dependency-and-Control-Inversion)
 
 
