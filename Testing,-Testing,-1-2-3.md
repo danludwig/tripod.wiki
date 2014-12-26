@@ -28,3 +28,5 @@ Remember that pattern I mentioned at the top of this page? Let's revisit the 3 m
 <br/ ><br />
 
 I'm sure I'll receive emails from people saying there are other types of testing -- load testing, regression testing, usability testing, etc. From my perspective, most of them ultimately boil down into one of the categories mentioned above. The point I am trying to drive home is that each of these testing categories correlate with the three project categories in a Tripod solution architecture. It forms a sort of pyramid, where your application can have all three test project types, your services can only have integration and unit tests, and the domain can only have unit tests.
+
+[Next: Command Query Responsibility Segregation (CQRS)](/tripod/wiki/Command-Query-Responsibility-Segregation-(CQRS))
