@@ -25,3 +25,6 @@ Remember that pattern I mentioned at the top of this page? Let's revisit the 3 m
 <br/ ><br />
 3. **Application assembly**<br />
    This assembly can have all 3 -- unit tests, integration tests, and user acceptance tests. Because this application is the entry point for your user, it is the only place where you can have UAT's. You should also have unit tests for the application project(s), and possibly integration tests if needed. However in practice, most of your integration tests should be against the services project.
+<br/ ><br />
+
+I'm sure I'll receive emails from people saying there are other types of testing -- load testing, regression testing, usability testing, etc. From my perspective, most of them ultimately boil down into one of the categories mentioned above. The point I am trying to drive home is that each of these testing categories correlate with the three project categories in a Tripod solution architecture. 
