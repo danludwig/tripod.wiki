@@ -1,0 +1,4 @@
+For those of you who know about code testing, you will soon see that the three main project categories in Tripod follow a pattern when it comes to your test projects. For those of you who don't know about code testing, or at least how my mental model of testing looks like, here it is: There are three broad categories of software tests:
+
+1. **Unit Tests**<br />
+   Unfortunately I hear this term misused way to often, and I wish I knew why. I hear developers say all the time that they still need to "perform" some unit testing, and it drives me mad. Recently a developer with a customer company told me that we should have unit tested certain application features. Why? Because you don't "perform" unit tests - a machine does. And you don't unit test application features, you unit test the smallest units of code in your application: Methods.
