@@ -8,7 +8,20 @@ For those of you who know about code testing, you will soon see that the three m
 2. **Integration tests**<br />
    Integration tests usually take a little longer to execute than unit tests because they will actually reach outside of your source code and interact with external systems -- like databases, mail servers, the filesystem, possibly even the web. You can even have both unit tests and integration tests for the same method. The difference is that a unit test will mock the external service with a tool that pretends it is the external system, whereas an integration test will actually connect to the external system. However, like unit tests, integration tests should not need to fire up the full application in order to execute and deliver a pass or fail result.
 <br/ ><br />
-3. **User acceptance tests**<br />
+3. **User acceptance tests** (also known as end-to-end testing)<br />
    Both Unit and Integration tests execute without any kind of user interface or other mechanism with which to receive events or inputs from a user. If you are writing an MVC application, chances are your users are going to be using a web browser like Chrome or Firefox (hopefully not Internet Explorer). You could have hundreds of unit and integration tests for your awesome use case, but if some `<button>` has a bug in its `click` handler, a user won't be able to do shit with it. When a browser is fired up, navigated to a URL, and observed or acted upon in some way to achieve an expected result, this is called a User Acceptance Test.
 <br/ ><br />
 Unlike unit and integration tests, UAT's can be run by an end user. They can also be automated with tools like WebDriver, WatiN and the like, but either way, these tests run much more slowly than integration and unit tests. They are also much more expensive, and serve as the last line of defense against errors in your code. Many times when a bug is discovered during a user acceptance test, you can write one or more failing unit or integration tests to demonstrate the bug. After you fix the bug, those tests, along with the UAT, should pass.
+
+##Tripod's Testing Pyramid
+
+Remember that pattern I mentioned at the top of this page? Let's revisit the 3 main assembly categories in Tripod:
+
+1. **Domain assembly**<br />
+   You should never write integration tests for your domain project, and you cannot write UAT's for it. Remember the domain assembly does not depend on the services assembly, Tripod inverts that dependency. All of your code for connecting to external systems is in the services assembly. So the domain project(s) should only have unit tests.
+<br/ ><br />
+2. **Services assembly**<br />
+   The services assembly can have both unit tests and integration tests, but still cannot have any UAT's. Remember the services assembly contains your implementations of interfaces that will connect to lower level systems. Since that code resides here, this is the place to test how well your solution's code integrates with those other systems. You can also have unit tests for any code in this assembly that does not need to connect to external systems.
+<br/ ><br />
+3. **Application assembly**<br />
+   This assembly can have all 3 -- unit tests, integration tests, and user acceptance tests. Because this application is the entry point for your user, it is the only place where you can have UAT's. You should also have unit tests for the application project(s), and possibly integration tests if needed. However in practice, most of your integration tests should be against the services project.
