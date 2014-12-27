@@ -40,7 +40,7 @@ Let's look at a rather offensive example of how a pimp might use Tripod to write
             return View("SlapMedium");
         }
 
-        [HttpGet, Authorize(Roles = "Not a cop")]
+        [HttpGet, Authorize(Roles = "Not the police")]
         public async Task<ActionResult> GetHo(TrickRequest query)
         {
             if (query == null) return View("Hustle");
