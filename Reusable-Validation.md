@@ -8,4 +8,6 @@ ASP.NET has something called "Data Annotations" which they recommend using for v
 
 Remember, Tripod's main API for performing business use cases are queries and commands. Most often, you will only need to perform validation when executing a command (though you may find instances when it is also necessary to validate queries, it is much less common). Wouldn't it be great if we could somehow put some kind of validation mechanism in front of every command, so that each command can be validated before it gets executed? It would be cool. In fact it is cool, because that is exactly what Tripod does.
 
-##The best validation tool you can use in .NET
+##The Best Validation Tool Available in .NET
+
+Tripod's Domain assembly tries not to take very many dependencies on external tools, and only does so when it makes good sense. One of the tools that the Domain takes a dependency on is FluentValidation.NET. 
