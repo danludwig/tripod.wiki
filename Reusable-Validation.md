@@ -10,4 +10,5 @@ Remember, Tripod's main API for performing business use cases are queries and co
 
 ##The Best Validation Tool Available in .NET
 
-Tripod's Domain assembly tries not to take very many dependencies on external tools, and only does so when it makes good sense. One of the tools that the Domain takes a dependency on is FluentValidation.NET. 
+Tripod's Domain assembly tries not to take very many dependencies on external tools, and only does so when it makes good sense. One of the tools that the Domain takes a dependency on is FluentValidation.NET, which is a great tool. It allows you to do any kind of validation you would ever need to, either against a known pattern or against existing data. You can wire it up to your IoC container to enable constructor injection, so your validators are fully unit testable. It also has integration with MVC and WebAPI so that you can reuse command validators to validate input models that come into MVC and WebAPI.
+
